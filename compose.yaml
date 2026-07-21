@@ -1,0 +1,20 @@
+# Alternative zum Quadlet – für `podman compose up -d` (oder docker compose).
+services:
+  index-card:
+    build:
+      context: .
+      dockerfile: Containerfile
+    image: localhost/index-card:latest
+    container_name: index-card
+    ports:
+      - "3000:3000"
+    volumes:
+      - index-card-data:/data
+    environment:
+      PORT: "3000"
+      HOST: "0.0.0.0"
+      DATA_DIR: /data
+    restart: unless-stopped
+
+volumes:
+  index-card-data:
